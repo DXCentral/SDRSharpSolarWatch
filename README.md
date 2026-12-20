@@ -1,6 +1,6 @@
-# SolarWatch 0.1.2
+# SolarWatch 0.1.3
 
-Current space weather, alongside your SDR# receiver. SolarWatch uses a compact Studio-style panel with an expandable details window. The installed version, **0.1.2.0**, appears in both views.
+Current space weather, alongside your SDR# receiver. SolarWatch uses a compact Studio-style panel with an expandable details window. The installed version, **0.1.3.0**, appears in both views.
 
 ## Install
 
@@ -18,11 +18,11 @@ The power button enables or pauses background monitoring. **Refresh** checks imm
 
 Values are displayed directly on the tiles, without inset text boxes. Larger type adapts to the available width; readings remain selectable/copyable. Units stay to the right and observation times below.
 
-Version 0.1.2 fixes clipped values at intermediate dock widths. It reserves unit space before fitting the number, uses the textbox's native width and text height, and refits immediately on layout changes—even while a value is selected for copying. Narrow tiles use compact UTC/date labels; hover for the full timestamp. A horizontal strip falls back to side layout below 420 pixels so the image cannot crowd out its values.
+Larger readings fit the native text width and height as the panel resizes, including while selected for copying. Narrow tiles use compact UTC/date labels; hover for the full timestamp. A horizontal strip falls back to side layout below 420 pixels so the image cannot crowd out its values.
 
 In **Display**, choose which readings appear on the compact panel and select Auto, Side panel or Horizontal strip. Auto adapts to the dock width. Available readings are:
 
-- Estimated ongoing three-hour planetary **Kp**.
+- Last reported completed three-hour planetary **Kp**, with its observation interval. This is NOAA's preliminary reported index, not finalized GFZ Kp; fractional values are preserved.
 - Interplanetary magnetic field **Bz in GSM coordinates**, in nT.
 - **Solar wind** speed, in km/s.
 - **F10.7 solar flux**, in solar flux units (sfu).
@@ -30,7 +30,19 @@ In **Display**, choose which readings appear on the compact panel and select Aut
 - Daily **SWPC/SESC sunspot number**.
 - Last reported **flare peak class**, with its peak observation time.
 
-Hover a reading for its observation time, age and source notes. Daily figures identify the observation day rather than inventing an exact measurement time. OLD flags delayed observations; failed checks retain the last valid data. The Overview shows source-check results and a six-hour Bz history; gaps longer than five minutes are not connected.
+Hover a reading for its observation time, age and source notes. Daily figures identify the observation day rather than inventing an exact measurement time. OLD flags delayed observations; failed checks retain the last valid data. Reported Kp uses its three-hour publication cadence for that warning.
+
+## Selectable trend charts
+
+In **Details → Overview**, click any metric tile, including its caption or value, to change the chart. The selected tile has a gold outline. Keyboard users can focus a tile and press Enter or Space. Values remain selectable/copyable, and refreshes preserve the chosen metric. The selection is saved on normal exit.
+
+- **Reported Kp:** approximately seven days of completed three-hour intervals, plotted at each interval's end. The tile and source details identify its full start/end time.
+- **Developing Kp:** a separate Details tile shows the current estimate. Its chart contains received samples from the current UTC three-hour interval only. The estimate may change or reset; it is not a forecast, and a missing sample is not treated as zero.
+- **Bz and solar wind:** six hours of primary-spacecraft history, with recent summary observations added between history downloads. Gaps over five minutes are left open.
+- **Solar flux, sunspots and Ap:** approximately a month of daily observations, labeled by date. The current solar-flux summary is included in its observation-day bucket when newer than the daily table. Missing days remain gaps.
+- **Flares:** seven days of reported event peaks, shown as separate stems on a logarithmic X-ray-class scale. This is not a continuous X-ray flux trace.
+
+The chart shows available observations; unavailable history is labeled explicitly. Different products and observation times can explain differences from other websites. SolarWatch retains its NOAA source values rather than forcing them to match another dashboard.
 
 The status strip uses NOAA's current **G** geomagnetic, **R** radio-blackout and **S** radiation-storm scales. Full details show all three. An X-class flare is a separate measurement. **Alerts & events** lists issued bulletins and forecasts separately; an old bulletin or future watch does not establish a current storm. Select a bulletin to read its full text.
 
@@ -44,7 +56,7 @@ The timestamp is NOAA's actual capture interval, read from the timestamped image
 
 ## Refresh and saved preferences
 
-Numeric data and bulletins are checked every **60 seconds**. Enabled SUVI manifests are checked on the same cycle; an unchanged image is reused. The larger Bz-history feed is checked every 15 minutes, with current Bz observations added between downloads. Refresh also requests that history immediately. Conditional requests reuse unchanged resources when NOAA supports them. No overlapping refresh cycles are launched.
+Numeric data and bulletins are checked every **60 seconds**. Enabled SUVI manifests are checked on the same cycle; an unchanged image is reused. The larger Bz, solar-wind and flare-history feeds are checked every **15 minutes**. Refresh also requests those histories immediately. Kp and daily histories reuse the numeric feed responses. Conditional requests reuse unchanged resources when NOAA supports them. No overlapping refresh cycles are launched.
 
 The observation time remains primary: checking again does not make an unchanged measurement newer. The latest check is shown separately. Pausing monitoring leaves cached readings visible. Preferences and the details-window position are saved in SDR# settings on normal exit.
 
