@@ -1,6 +1,8 @@
-# SolarWatch 0.1.3
+# SolarWatch 0.1.4
 
-Current space weather, alongside your SDR# receiver. SolarWatch uses a compact Studio-style panel with an expandable details window. The installed version, **0.1.3.0**, appears in both views.
+Current space weather, alongside your SDR# receiver. SolarWatch uses a compact Studio-style panel with an expandable details window. The installed version, **0.1.4.0**, appears in both views.
+
+Version 0.1.4 fixes preference saving when SDR# closes with the Details window open or hidden. Closing Details directly still hides it; closing SDR# now continues through its normal save and shutdown process.
 
 ## Install
 
@@ -58,7 +60,7 @@ The timestamp is NOAA's actual capture interval, read from the timestamped image
 
 Numeric data and bulletins are checked every **60 seconds**. Enabled SUVI manifests are checked on the same cycle; an unchanged image is reused. The larger Bz, solar-wind and flare-history feeds are checked every **15 minutes**. Refresh also requests those histories immediately. Kp and daily histories reuse the numeric feed responses. Conditional requests reuse unchanged resources when NOAA supports them. No overlapping refresh cycles are launched.
 
-The observation time remains primary: checking again does not make an unchanged measurement newer. The latest check is shown separately. Pausing monitoring leaves cached readings visible. Preferences and the details-window position are saved in SDR# settings on normal exit.
+The observation time remains primary: checking again does not make an unchanged measurement newer. The latest check is shown separately. Pausing monitoring leaves cached readings visible. Selected compact-panel metrics, layout, image visibility/wavelength, trend selection, monitoring state and the details-window position are saved in SDR# settings on normal exit. Close SDR# normally after choosing your preferences; a forced termination or crash may prevent settings from being written.
 
 SolarWatch always shows **current global conditions**, including during IQ playback. It does not retrieve historical solar conditions for the date of a recording. It does not change tuning, receiver source, bandwidth or audio, and does not register signal-processing hooks.
 
