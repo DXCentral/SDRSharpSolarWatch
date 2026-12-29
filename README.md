@@ -1,6 +1,6 @@
-# SolarWatch 0.1.4
+# SolarWatch 0.1.5
 
-Current space weather, alongside your SDR# receiver. SolarWatch uses a compact Studio-style panel with an expandable details window. The installed version, **0.1.4.0**, appears in both views.
+Current space weather, alongside your SDR# receiver. SolarWatch uses a compact Studio-style panel with an expandable details window. The installed version, **0.1.5.0**, appears in both views.
 
 Version 0.1.4 fixes preference saving when SDR# closes with the Details window open or hidden. Closing Details directly still hides it; closing SDR# now continues through its normal save and shutdown process.
 
@@ -33,6 +33,14 @@ In **Display**, choose which readings appear on the compact panel and select Aut
 - Last reported **flare peak class**, with its peak observation time.
 
 Hover a reading for its observation time, age and source notes. Daily figures identify the observation day rather than inventing an exact measurement time. OLD flags delayed observations; failed checks retain the last valid data. Reported Kp uses its three-hour publication cadence for that warning.
+
+## Hover readings in 0.1.5
+
+In the full panel, hover over a trend line, observation dot or flare stem to see the nearest recorded observation's value and date/time in UTC. The selected observation is highlighted with a small gold ring. Units follow the selected metric: nT, km/s, sfu, index/count or X-ray flare class.
+
+Hovering between observations selects a real stored observation; it does not invent an interpolated measurement. Missing-history gaps and empty areas have no reading. Reported Kp shows both ends of its completed three-hour interval. Daily solar flux, Ap and sunspot data show the UTC observation date, without inventing an exact time for a daily value. Flare stems show the event peak time and class.
+
+The reading clears when the pointer leaves the data, the chart is resized, a different metric is selected or its data is replaced. Moving within the same observation does not repeatedly reset the tooltip. The existing polling cadence, data sources, metric selection, images and saved settings remain unchanged.
 
 ## Selectable trend charts
 
